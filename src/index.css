@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #F3EBD8;
+  --card-bg: #FAF5EA;
+  --card-soft: #F2E9D6;
+  --desk-wood: #D7C2A3;
+  --border-color: #D9CCB6;
+  --text-primary: #2F2016;
+  --text-secondary: #594233;
+  --text-muted: #7A6352;
+  --accent-color: #9E2A2B;
+  --accent-gold: #B5852B;
+  --header-bg: rgba(250, 245, 234, 0.92);
+}
+
+.dark {
+  --bg-primary: #17120F;
+  --card-bg: #221B17;
+  --card-soft: #1B1512;
+  --desk-wood: #2D221B;
+  --border-color: #3B2F27;
+  --text-primary: #F4ECDD;
+  --text-secondary: #D8C9B4;
+  --text-muted: #A5937F;
+  --accent-color: #D44D46;
+  --accent-gold: #D8A94E;
+  --header-bg: rgba(23, 18, 15, 0.92);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Vietnamese Editorial Typography with full diacritics support */
+.font-editorial {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-cinzel {
+  font-family: 'Playfair Display', 'Cormorant Garamond', 'Cinzel', Georgia, serif;
+}
+
+/* Tactile Ivory Paper Grain Texture */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(90, 62, 40, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(90, 62, 40, 0.03) 1px, transparent 0);
+  background-size: 24px 24px, 13px 13px;
+  background-position: 0 0, 7px 9px;
+}
+
+.dark .paper-grain {
+  background-image:
+    radial-gradient(rgba(244, 236, 221, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(244, 236, 221, 0.025) 1px, transparent 0);
+}
+
+/* Woven Silk & Warm Wooden Atelier Desk Surface */
+.desk-mat-surface {
+  background-color: #D2B893;
+  background-image:
+    linear-gradient(180deg, rgba(66, 44, 28, 0.18) 0%, rgba(66, 44, 28, 0.02) 18%, rgba(66, 44, 28, 0.12) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(95, 68, 46, 0.08) 0px,
+      rgba(95, 68, 46, 0.08) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 249, 236, 0.2) 0px,
+      rgba(255, 249, 236, 0.2) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+.dark .desk-mat-surface {
+  background-color: #261C15;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.08) 20%, rgba(0, 0, 0, 0.32) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(244, 236, 221, 0.035) 0px,
+      rgba(244, 236, 221, 0.035) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(244, 236, 221, 0.025) 0px,
+      rgba(244, 236, 221, 0.025) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+/* Unified Studio Workbench Mat running across both Mannequin Stage & Wardrobe */
+.studio-workbench-mat {
+  background-color: #DEC8A8;
+  background-image:
+    linear-gradient(180deg, rgba(250, 245, 234, 0.52) 0%, rgba(222, 200, 168, 0.18) 28%, rgba(169, 134, 93, 0.28) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 65, 43, 0.045) 0px,
+      rgba(92, 65, 43, 0.045) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 250, 240, 0.16) 0px,
+      rgba(255, 250, 240, 0.16) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+}
+
+.dark .studio-workbench-mat {
+  background-color: #241B15;
+  background-image:
+    linear-gradient(180deg, rgba(46, 35, 28, 0.65) 0%, rgba(30, 22, 17, 0.45) 45%, rgba(18, 13, 10, 0.72) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(244, 236, 221, 0.03) 0px,
+      rgba(244, 236, 221, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+}
+
+/* Subtle tailored scrollbar for desktop wardrobe scroll pane */
+.atelier-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.atelier-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.atelier-scroll::-webkit-scrollbar-thumb {
+  background: rgba(122, 99, 82, 0.35);
+  border-radius: 9999px;
+}
+.atelier-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(158, 42, 43, 0.55);
+}
+
+/* Ruled Paper Notebook Page ("Trang sổ giấy") for Garment Stories */
+.notebook-ruled {
+  background-color: #FCF8EE;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 34px,
+      rgba(158, 42, 43, 0.22) 34px,
+      rgba(158, 42, 43, 0.22) 35px,
+      transparent 35px,
+      transparent 38px,
+      rgba(158, 42, 43, 0.14) 38px,
+      rgba(158, 42, 43, 0.14) 39px,
+      transparent 39px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      rgba(122, 99, 82, 0.16) 27px,
+      rgba(122, 99, 82, 0.16) 28px
+    );
+}
+
+.dark .notebook-ruled {
+  background-color: #261E19;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 34px,
+      rgba(212, 77, 70, 0.28) 34px,
+      rgba(212, 77, 70, 0.28) 35px,
+      transparent 35px,
+      transparent 38px,
+      rgba(212, 77, 70, 0.18) 38px,
+      rgba(212, 77, 70, 0.18) 39px,
+      transparent 39px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      rgba(216, 201, 180, 0.11) 27px,
+      rgba(216, 201, 180, 0.11) 28px
+    );
+}
+
+/* Hide scrollbars cleanly where horizontal scrolling is used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar for fashion drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(122, 99, 82, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 99, 82, 0.45);
+}
+
+/* Cyber Y2K Scan Line Animation (used in AI Scanner) */
+@keyframes cyber-scan {
+  0% {
+    top: 0%;
+    opacity: 0.8;
+  }
+  50% {
+    top: 96%;
+    opacity: 1;
+  }
+  100% {
+    top: 0%;
+    opacity: 0.8;
+  }
+}
+
+.animate-cyber-scan {
+  animation: cyber-scan 2.2s ease-in-out infinite;
+}
+
+/* Gentle Heritage Gold Light-Sweep Animation (AI Context Scanner) */
+@keyframes gold-scan {
+  0% {
+    top: -12%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    top: 102%;
+    opacity: 0;
+  }
+}
+
+.animate-gold-scan {
+  animation: gold-scan 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* 3D Flip Card & Collector Card */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.holographic-sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(181, 133, 43, 0.2) 35%,
+    rgba(158, 42, 43, 0.18) 70%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+}
+
+/* Accessibility: Support prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

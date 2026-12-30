@@ -1,0 +1,1041 @@
+/* ==========================================================================
+ * Sổ Việt Phục – Cuốn sách di sản (Scoped strictly to .svp inside Gợi Ý Nhanh)
+ * Built directly on the user-approved so-viet-phuc.css proportions & assets:
+ *   /so-viet-phuc/so-mo.webp, hue.webp, giay.webp, go.webp,
+ *   do-son.webp, hong-phan.webp, xanh-com.webp, cham.webp, trang-nga.webp, sen.png
+ * ========================================================================== */
+
+.svp {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 1750px;
+  margin: 0 auto;
+  isolation: isolate;
+  color: #421e12;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --son: #890f14;
+  --son-dark: #770c0e;
+  --son-light: #a01a1d;
+  --gold: #c79755;
+  --gold-deep: #ad751f;
+  --gold-bright: #d9ac59;
+  --ink: #421e12;
+  --ink-muted: #6e4630;
+  --paper: url('/so-viet-phuc/giay.webp');
+}
+
+.svp * {
+  box-sizing: border-box;
+}
+
+.svp button {
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.svp button:focus-visible {
+  outline: 3px solid #00715e;
+  outline-offset: 2px;
+}
+
+/* ================= BOOK CANVAS (1671:876 EXACT ASPECT) ================= */
+
+.svp .book {
+  position: relative;
+  aspect-ratio: 1671 / 876;
+  width: 100%;
+  background: url('/so-viet-phuc/so-mo.webp') center / 100% 100% no-repeat;
+  border-radius: 10px;
+  box-shadow:
+    0 20px 44px rgba(38, 20, 10, 0.28),
+    0 4px 12px rgba(38, 20, 10, 0.16);
+  overflow: hidden;
+  perspective: 1600px;
+}
+
+.dark .svp .book {
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(199, 151, 85, 0.22);
+}
+
+/* ================= LEFT PAGE: LIVE PNG CHARACTER STAGE ================= */
+
+.svp .left {
+  position: absolute;
+  inset: 5% 51.5% 8% 9%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.7cqw;
+  text-align: center;
+  z-index: 2;
+}
+
+.svp .stage {
+  position: relative;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+
+.svp .stage-avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Ground shadow is handled directly by LayeredAvatarStage (showGroundShadow={true}) */
+
+.svp .caption {
+  font-size: 1.32cqw;
+  font-weight: 700;
+  margin: 0;
+  color: #421e12;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  line-height: 1.2;
+}
+
+.svp .caption::before,
+.svp .caption::after {
+  content: '';
+  display: inline-block;
+  width: 4cqw;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(173, 117, 31, 0.25), #ad751f, rgba(173, 117, 31, 0.25));
+  flex-shrink: 0;
+}
+
+.svp .mobile-collapse-btn {
+  display: none;
+}
+
+/* ================= RIGHT PAGE: INTERACTIVE WORKSPACE ================= */
+
+.svp .right {
+  position: absolute;
+  inset: 5.6% 9.3% 8% 53.8%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.82cqw;
+  z-index: 3;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Spine shadow whisper during page turns */
+.svp .page-turn-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.82cqw;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+@keyframes svp-turn-next {
+  0% {
+    opacity: 0.58;
+    transform: perspective(1400px) rotateY(-9deg) translateX(0.9cqw);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) translateX(0);
+  }
+}
+
+@keyframes svp-turn-prev {
+  0% {
+    opacity: 0.58;
+    transform: perspective(1400px) rotateY(7deg) translateX(-0.7cqw);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) translateX(0);
+  }
+}
+
+.svp .page-turn-next {
+  animation: svp-turn-next 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.svp .page-turn-prev {
+  animation: svp-turn-prev 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ================= 4-STEP NAVIGATION BAR ================= */
+
+.svp .steps {
+  display: flex;
+  gap: 0.72cqw;
+  flex-shrink: 0;
+}
+
+.svp .step-tab {
+  flex: 1;
+  font-size: 1.04cqw;
+  font-weight: 700;
+  padding: 0.62cqw 0.35cqw;
+  border: 1px solid #c79755;
+  border-radius: 0.8cqw;
+  background: rgba(255, 247, 227, 0.52);
+  box-shadow: 0 2px 4px rgba(99, 62, 21, 0.12);
+  text-align: center;
+  color: #421e12;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.svp .step-tab:hover:not(:disabled):not([aria-current='step']) {
+  transform: translateY(-1.5px);
+  border-color: #9e2a2b;
+  background: rgba(255, 249, 234, 0.88);
+  box-shadow: 0 4px 10px rgba(99, 62, 21, 0.16);
+}
+
+.svp .step-tab[aria-current='step'] {
+  background: linear-gradient(#a01a1d, #770c0e);
+  color: #fff8de;
+  border-color: #8f2218;
+  box-shadow: 0 3px 8px rgba(119, 12, 14, 0.28);
+}
+
+.svp .step-tab:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+
+/* ================= HEADER & SUMMARY ================= */
+
+.svp .page-heading {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22cqw;
+}
+
+.svp h2 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 800;
+  font-size: 2.85cqw;
+  line-height: 1.08;
+  color: var(--son);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.svp h2.svp-h2-hero {
+  font-size: 3.95cqw;
+  line-height: 1.06;
+}
+
+.svp .summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6cqw;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.svp .summary {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 1.26cqw;
+  line-height: 1.3;
+  color: #421e12;
+  margin: 0.25cqw 0 0.3cqw;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Subtle inline gender toggle (used in Step 2, never intruding on Step 4 demo look) */
+.svp .gender-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c79755;
+  border-radius: 0.55cqw;
+  background: rgba(255, 247, 227, 0.65);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.svp .gender-btn {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.9cqw;
+  font-weight: 700;
+  padding: 0.26cqw 0.75cqw;
+  color: #5d3926;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.svp .gender-btn[aria-pressed='true'] {
+  background: linear-gradient(#a01a1d, #770c0e);
+  color: #fff8de;
+}
+
+/* ================= STEP 4: SILK SWATCHES (EXACT DEMO 2x3 GRID) ================= */
+
+.svp .samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0.82cqw 1.35cqw;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.svp .sample {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.38cqw;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  font-weight: 700;
+  font-size: 1.18cqw;
+  line-height: 1.15;
+  color: #421e12;
+  text-align: center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svp .sample:hover {
+  transform: translateY(-2px);
+}
+
+.svp .sample-swatch-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 1.05cqw;
+  overflow: hidden;
+  box-shadow: 0 3px 9px rgba(66, 30, 18, 0.16);
+  transition: box-shadow 180ms ease, filter 180ms ease;
+}
+
+.svp .sample:hover .sample-swatch-frame {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 14px rgba(66, 30, 18, 0.22);
+}
+
+.svp .sample img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.svp .sample[aria-pressed='true'] {
+  transform: translateY(-2px);
+}
+
+.svp .sample[aria-pressed='true'] .sample-swatch-frame {
+  outline: 0.2cqw solid var(--son);
+  outline-offset: 0.16cqw;
+  box-shadow:
+    0 0 0 0.14cqw #faf2df,
+    0 6px 16px rgba(137, 15, 20, 0.24);
+}
+
+.svp .sample[aria-pressed='true'] .sample-label {
+  color: var(--son);
+}
+
+.svp .sample-check {
+  position: absolute;
+  right: -0.35cqw;
+  top: -0.45cqw;
+  width: 2.15cqw;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: var(--son);
+  color: #fffdf7;
+  border: 2px solid #fffdf5;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1.25cqw;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(66, 30, 18, 0.32);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.svp .lotus-cell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svp .lotus {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Optional Silk Meaning Popover Trigger & Drawer (quiet icon button keeps Step 4 faithful to demo.png) */
+.svp .meaning-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75cqw;
+  height: 1.75cqw;
+  border-radius: 9999px;
+  color: #8c5c32;
+  border: 1px solid rgba(199, 151, 85, 0.55);
+  background: rgba(255, 247, 227, 0.52);
+  flex-shrink: 0;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.svp .meaning-toggle:hover,
+.svp .meaning-toggle[aria-expanded='true'] {
+  color: var(--son);
+  border-color: var(--son);
+  background: rgba(255, 247, 227, 0.94);
+}
+
+.svp .meaning-popover {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.92cqw;
+  line-height: 1.45;
+  color: #421e12;
+  background: rgba(255, 250, 238, 0.95);
+  border: 1px solid #c79755;
+  border-radius: 0.7cqw;
+  padding: 0.55cqw 0.85cqw;
+  box-shadow: 0 4px 14px rgba(66, 30, 18, 0.14);
+  flex-shrink: 0;
+}
+
+.svp .meaning-popover strong {
+  color: var(--son);
+}
+
+/* ================= SHARED PAPER CARD GRID (STEPS 1, 2, 3) ================= */
+
+.svp .choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85cqw 1.15cqw;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.55cqw 0.55cqw 0.45cqw 0.3cqw;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(173, 117, 31, 0.45) transparent;
+}
+
+.svp .choice-grid-2x2 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.svp .choice-grid-2x3 {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.svp .paper-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.9cqw 1.05cqw;
+  border-radius: 0.9cqw;
+  border: 1px solid rgba(199, 151, 85, 0.78);
+  background: linear-gradient(180deg, rgba(255, 251, 240, 0.78), rgba(249, 237, 214, 0.62));
+  box-shadow: 0 2px 6px rgba(85, 45, 19, 0.08);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.svp .paper-card::before {
+  content: '';
+  position: absolute;
+  inset: 0.26cqw;
+  border: 1px solid rgba(199, 151, 85, 0.28);
+  border-radius: 0.68cqw;
+  pointer-events: none;
+}
+
+.svp .paper-card:hover {
+  transform: translateY(-2px);
+  border-color: #a97028;
+  background: linear-gradient(180deg, rgba(255, 252, 244, 0.94), rgba(250, 240, 220, 0.82));
+  box-shadow: 0 6px 15px rgba(85, 45, 19, 0.14);
+}
+
+.svp .paper-card[aria-pressed='true'] {
+  border-color: var(--son);
+  outline: 0.16cqw solid var(--son);
+  outline-offset: 0.12cqw;
+  background: linear-gradient(180deg, rgba(255, 248, 238, 0.96), rgba(252, 236, 226, 0.88));
+  box-shadow: 0 6px 16px rgba(137, 15, 20, 0.18);
+  transform: translateY(-2px);
+}
+
+.svp .paper-card[aria-pressed='true']::before {
+  border-color: rgba(137, 15, 20, 0.22);
+}
+
+/* Step 1: Occasion Invitation Cards */
+.svp .occasion-card {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55cqw;
+  padding: 1.05cqw 1.15cqw;
+}
+
+.svp .occasion-icon-seal {
+  width: 2.75cqw;
+  height: 2.75cqw;
+  border-radius: 9999px;
+  border: 1px solid rgba(199, 151, 85, 0.85);
+  background: rgba(255, 249, 236, 0.9);
+  color: #8b5a22;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.svp .occasion-card[aria-pressed='true'] .occasion-icon-seal {
+  background: linear-gradient(#a01a1d, #770c0e);
+  border-color: #8f2218;
+  color: #fff8de;
+}
+
+.svp .card-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 1.32cqw;
+  line-height: 1.2;
+  color: #3a1a0e;
+  margin: 0;
+}
+
+.svp .paper-card[aria-pressed='true'] .card-title {
+  color: var(--son);
+}
+
+.svp .card-desc {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.92cqw;
+  line-height: 1.38;
+  color: #6b4630;
+  margin: 0.25cqw 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Step 2: Việt Phục PNG Visual Cards */
+.svp .garment-card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  gap: 0.35cqw;
+  padding: 0.55cqw 0.75cqw 0.65cqw;
+  text-align: center;
+}
+
+.svp .garment-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.svp .garment-thumb-auto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35cqw;
+  width: 100%;
+  height: 100%;
+  padding: 0.4cqw;
+}
+
+.svp .garment-thumb-auto img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.88;
+}
+
+.svp .garment-meta {
+  width: 100%;
+  min-width: 0;
+}
+
+.svp .garment-sub {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.84cqw;
+  line-height: 1.25;
+  color: #704933;
+  margin: 0.14cqw 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Step 3: Style Lookbook Mini Portrait Cards */
+.svp .style-card {
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7cqw;
+  padding: 0.45cqw 0.8cqw 0.45cqw 0.5cqw;
+}
+
+.svp .style-portrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0.6cqw;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 250, 238, 0.9), rgba(238, 222, 195, 0.5));
+  border: 1px solid rgba(199, 151, 85, 0.35);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.15cqw;
+}
+
+.svp .style-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ================= ACTION FOOTER BUTTONS ================= */
+
+.svp .actions {
+  display: flex;
+  gap: 0.85cqw;
+  margin-top: 0.35cqw;
+  flex-shrink: 0;
+}
+
+.svp .actions button {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 1.26cqw;
+  padding: 0.76cqw 1.6cqw;
+  border: 1px solid #c79755;
+  border-radius: 0.8cqw;
+  background: rgba(255, 247, 227, 0.6);
+  box-shadow: 0 2px 4px rgba(99, 62, 21, 0.14);
+  color: #421e12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55cqw;
+  white-space: nowrap;
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.svp .actions button:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 12px rgba(85, 45, 19, 0.22);
+}
+
+.svp .actions button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.svp .actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.svp .actions .primary {
+  flex: 1;
+  font-size: 1.44cqw;
+  background: linear-gradient(#a01a1d, #770c0e);
+  color: #fff8de;
+  border-color: #8f2218;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(217, 172, 89, 0.72),
+    0 3px 7px rgba(85, 45, 19, 0.26);
+}
+
+.svp .actions .primary-final {
+  box-shadow:
+    inset 0 0 0 2px #d9ac59,
+    0 4px 10px rgba(85, 45, 19, 0.3);
+}
+
+.svp .actions .primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+/* ==========================================================================
+ * RESPONSIVE VERTICAL 1-PAGE BOOK (Tablet <= 1050px, Mobile 390px & 320px)
+ * Uses go.webp (wood), hue.webp (landscape preview), giay.webp (paper sheet)
+ * ========================================================================== */
+
+@container (max-width: 1050px) {
+  .svp {
+    padding-bottom: 92px;
+  }
+
+  .svp .book {
+    aspect-ratio: auto;
+    background: #402414 url('/so-viet-phuc/go.webp') repeat;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .dark .svp .book {
+    background:
+      linear-gradient(rgba(18, 9, 4, 0.35), rgba(18, 9, 4, 0.45)),
+      #2a160c url('/so-viet-phuc/go.webp') repeat;
+  }
+
+  .svp .left,
+  .svp .right {
+    position: relative;
+    inset: auto;
+    border: 1px solid #bc8b44;
+    border-radius: 10px;
+    outline: 1px solid rgba(205, 171, 112, 0.85);
+    outline-offset: -6px;
+  }
+
+  .svp .left {
+    height: clamp(275px, 44svh, 430px);
+    background:
+      linear-gradient(transparent 72%, rgba(255, 241, 218, 0.96) 97%),
+      url('/so-viet-phuc/hue.webp') center 38% / cover no-repeat;
+    padding: 14px 14px 12px;
+    gap: 6px;
+    transition: height 220ms ease;
+  }
+
+  .svp .left.is-collapsed {
+    height: 76px;
+    grid-template-rows: 1fr;
+    align-items: center;
+    padding: 10px 14px;
+    background:
+      linear-gradient(rgba(255, 246, 229, 0.78), rgba(255, 241, 218, 0.92)),
+      url('/so-viet-phuc/hue.webp') center 35% / cover no-repeat;
+  }
+
+  .svp .left.is-collapsed .stage {
+    display: none;
+  }
+
+  .svp .mobile-collapse-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 6;
+    min-height: 34px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(188, 139, 68, 0.85);
+    background: rgba(255, 248, 232, 0.9);
+    color: #421e12;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(66, 30, 18, 0.14);
+  }
+
+  .svp .left.is-collapsed .mobile-collapse-btn {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .svp .right {
+    background: #f9eddf var(--paper);
+    gap: 14px;
+    padding: 18px 14px 16px;
+  }
+
+  .svp .page-turn-wrap {
+    gap: 14px;
+    flex: auto;
+  }
+
+  .svp .steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .svp .step-tab {
+    font-size: clamp(13px, 3.2cqw, 16px);
+    padding: 8px 6px;
+    min-height: 44px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+  }
+
+  .svp h2,
+  .svp h2.svp-h2-hero {
+    font-size: clamp(26px, 6.8cqw, 40px);
+  }
+
+  .svp .summary-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .svp .summary {
+    white-space: normal;
+  }
+
+  .svp .caption,
+  .svp .summary {
+    font-size: clamp(14px, 3.4cqw, 18px);
+  }
+
+  .svp .caption::before,
+  .svp .caption::after {
+    width: 24px;
+  }
+
+  .svp .gender-switch {
+    border-radius: 7px;
+  }
+
+  .svp .gender-btn {
+    font-size: 13px;
+    padding: 6px 12px;
+    min-height: 36px;
+  }
+
+  .svp .meaning-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+  }
+
+  .svp .meaning-popover {
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 8px;
+  }
+
+  /* Step 4 keeps exact 2-column swatch grid on mobile */
+  .svp .samples {
+    gap: 12px;
+    flex: auto;
+    grid-template-rows: repeat(3, auto);
+  }
+
+  .svp .sample {
+    gap: 6px;
+    font-size: clamp(13px, 3.3cqw, 16px);
+  }
+
+  .svp .sample-swatch-frame {
+    height: clamp(66px, 20cqw, 132px);
+    border-radius: 10px;
+  }
+
+  .svp .sample[aria-pressed='true'] .sample-swatch-frame {
+    outline: 2px solid var(--son);
+    outline-offset: 2px;
+  }
+
+  .svp .sample-check {
+    width: 24px;
+    font-size: 14px;
+    top: -7px;
+    right: -5px;
+  }
+
+  .svp .lotus {
+    height: clamp(66px, 20cqw, 132px);
+  }
+
+  /* Steps 1, 2, 3 responsive grids */
+  .svp .choice-grid {
+    flex: auto;
+    overflow: visible;
+    gap: 10px;
+    padding: 4px 2px;
+    grid-template-rows: auto;
+  }
+
+  .svp .paper-card {
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 92px;
+  }
+
+  .svp .paper-card::before {
+    inset: 4px;
+    border-radius: 7px;
+  }
+
+  .svp .paper-card[aria-pressed='true'] {
+    outline: 2px solid var(--son);
+    outline-offset: 2px;
+  }
+
+  .svp .occasion-icon-seal {
+    width: 34px;
+    height: 34px;
+  }
+
+  .svp .card-title {
+    font-size: clamp(14px, 3.5cqw, 17px);
+  }
+
+  .svp .card-desc,
+  .svp .garment-sub {
+    font-size: 12px;
+  }
+
+  .svp .garment-card {
+    min-height: 158px;
+    padding: 10px 8px;
+  }
+
+  .svp .garment-thumb {
+    height: 112px;
+  }
+
+  .svp .style-card {
+    grid-template-columns: 62px minmax(0, 1fr);
+    min-height: 106px;
+    padding: 8px 10px 8px 8px;
+    gap: 10px;
+  }
+
+  .svp .style-portrait {
+    height: 90px;
+    border-radius: 7px;
+  }
+
+  .svp .actions {
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .svp .actions button,
+  .svp .actions .primary {
+    font-size: clamp(14px, 3.6cqw, 17px);
+    padding: 11px 14px;
+    min-height: 46px;
+    border-radius: 9px;
+  }
+}
+
+/* Extra-narrow phones (320px - 420px): keep Steps 1 & 3 super legible with zero horizontal overflow */
+@container (max-width: 420px) {
+  .svp .choice-grid-occasions,
+  .svp .choice-grid-styles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svp .book {
+    padding: 8px;
+  }
+
+  .svp .right {
+    padding: 14px 11px 14px;
+  }
+
+  .svp .left {
+    height: 280px;
+  }
+
+  .svp .actions {
+    flex-wrap: wrap;
+  }
+
+  .svp .actions button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svp .page-turn-next,
+  .svp .page-turn-prev {
+    animation: none !important;
+  }
+
+  .svp .sample,
+  .svp .paper-card,
+  .svp .step-tab,
+  .svp .actions button {
+    transition: none !important;
+  }
+}
